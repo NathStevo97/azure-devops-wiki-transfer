@@ -1,0 +1,27 @@
+name: CI Lint
+
+on: 
+  push:
+    branches:
+      - main
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv & Set Python
+        uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
+        with:
+          python-version: "3.14"
+          enable-cache: true
+
+      - name: Install Dependencies
+        run: uv sync --group dev
+      
+      - name: Run ruff format check
+        run: uv run ruff format --check .
+      # Use ruff check and enable automatic inline annotations
+      - name: Run Ruff Lint
+        run: uv run ruff check --output-format=github .

@@ -1,4 +1,4 @@
-from Wiki import Wiki
+from src.Wiki import Wiki
 
 
 class WikiTransfer:

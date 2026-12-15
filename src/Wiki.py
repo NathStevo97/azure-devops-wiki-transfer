@@ -7,8 +7,8 @@ import requests
 from atlassian import Confluence
 from requests.auth import HTTPBasicAuth
 
-from Page import Page
-from translator import Translator
+from src.Page import Page
+from src.translator import Translator
 
 
 # Define Wiki as its own class such that common functions can be assigned (get and upload page, split path)

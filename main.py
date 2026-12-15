@@ -4,8 +4,8 @@ import os
 
 from dotenv import find_dotenv, load_dotenv
 
-from Wiki import AzureDevOpsWiki, ConfluenceWiki
-from WikiTransfer import WikiTransfer
+from src.Wiki import AzureDevOpsWiki, ConfluenceWiki
+from src.WikiTransfer import WikiTransfer
 
 # Load .env file for environment variables
 load_dotenv(find_dotenv())
